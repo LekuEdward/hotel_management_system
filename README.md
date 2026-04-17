@@ -1,12 +1,12 @@
 # Hotel Management System
 
-A Django-based Hotel Management System for CSE Python 2026.
+A Django-based Hotel Management System By Leku Edward Shame for CSE Python @ Refactory 2026.
 
 ## Features
-- **Rooms App**: Register and manage rooms with categories, statuses (Available/Not Available), and pricing
-- **Guests App**: Register guests with validation (names min 3 chars, alphabets only), assign rooms
-- **Payments App**: Record payments (Mobile Money / Cash) with human-readable UGX amounts
-- **Reports App**: Dashboard with occupancy stats, revenue breakdown, and recent activity
+- Rooms App: Register and manage rooms with categories, statuses (Available/Not Available), and pricing
+- Guests App: Register guests with validation (names min 3 chars, alphabets only), assign rooms
+- Payments App: Record payments (Mobile Money / Cash) with human-readable UGX amounts
+- Reports App: Dashboard with occupancy stats, revenue breakdown, and recent activity
 
 ## Setup
 
@@ -14,7 +14,7 @@ A Django-based Hotel Management System for CSE Python 2026.
 git clone <repo-url>
 cd hotel_management_system
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser
