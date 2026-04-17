@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'rooms:room_list' %}">
+            <i class="fas fa-hotel me-2"></i>Hotel Management
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'rooms' %}active{% endif %}" href="{% url 'rooms:room_list' %}">
+                        <i class="fas fa-bed me-1"></i>Rooms
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'guests' %}active{% endif %}" href="{% url 'guests:guest_list' %}">
+                        <i class="fas fa-users me-1"></i>Guests
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'payments' %}active{% endif %}" href="{% url 'payments:payment_list' %}">
+                        <i class="fas fa-credit-card me-1"></i>Payments
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.app_name == 'reports' %}active{% endif %}" href="{% url 'reports:dashboard' %}">
+                        <i class="fas fa-chart-bar me-1"></i>Reports
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

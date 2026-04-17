@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% block title %}Reports & Dashboard - Hotel Management{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="fas fa-chart-bar me-2 text-primary"></i>Reports & Dashboard</h2>
+
+<!-- Key Metrics -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card blue h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-door-open fa-2x text-primary"></i>
+                    <div>
+                        <div class="stat-number text-primary">{{ total_rooms }}</div>
+                        <div class="text-muted small">Total Rooms</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card green h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-check-circle fa-2x text-success"></i>
+                    <div>
+                        <div class="stat-number text-success">{{ available_rooms }}</div>
+                        <div class="text-muted small">Available Rooms</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card red h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-times-circle fa-2x text-danger"></i>
+                    <div>
+                        <div class="stat-number text-danger">{{ occupied_rooms }}</div>
+                        <div class="text-muted small">Occupied Rooms</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card yellow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-percent fa-2x text-warning"></i>
+                    <div>
+                        <div class="stat-number text-warning">{{ occupancy_rate }}%</div>
+                        <div class="text-muted small">Occupancy Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card blue h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-users fa-2x text-primary"></i>
+                    <div>
+                        <div class="stat-number text-primary">{{ total_guests }}</div>
+                        <div class="text-muted small">Total Guests</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card green h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-user-check fa-2x text-success"></i>
+                    <div>
+                        <div class="stat-number text-success">{{ active_guests }}</div>
+                        <div class="text-muted small">Active Guests (Today)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card yellow h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-wallet fa-2x text-warning"></i>
+                    <div>
+                        <div class="stat-number text-warning" style="font-size:1.4rem">UGX {{ total_revenue|floatformat:0 }}</div>
+                        <div class="text-muted small">Total Revenue</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card blue h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-receipt fa-2x text-primary"></i>
+                    <div>
+                        <div class="stat-number text-primary">{{ total_payments }}</div>
+                        <div class="text-muted small">Total Transactions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <!-- Revenue Breakdown -->
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Revenue by Payment Type</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><i class="fas fa-money-bill text-success me-1"></i>Cash</span>
+                        <strong>UGX {{ cash_revenue|floatformat:0 }}</strong>
+                    </div>
+                    {% if total_revenue > 0 %}
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-success" style="width: {% widthratio cash_revenue total_revenue 100 %}%"></div>
+                    </div>
+                    {% endif %}
+                </div>
+                <div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span><i class="fas fa-mobile-alt text-info me-1"></i>Mobile Money</span>
+                        <strong>UGX {{ mobile_revenue|floatformat:0 }}</strong>
+                    </div>
+                    {% if total_revenue > 0 %}
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-info" style="width: {% widthratio mobile_revenue total_revenue 100 %}%"></div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Categories -->
+    <div class="col-md-8">
+        <div class="card h-100">
+            <div class="card-header bg-dark text-white">
+                <h6 class="mb-0"><i class="fas fa-tags me-2"></i>Room Categories Overview</h6>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-3">Category</th>
+                            <th>Total Rooms</th>
+                            <th>Available</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr>
+                            <td class="ps-3 fw-semibold">{{ cat.name }}</td>
+                            <td>{{ cat.room_count }}</td>
+                            <td><span class="badge-available">{{ cat.available_count }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center py-3 text-muted">No categories.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Recent Payments -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h6 class="mb-0"><i class="fas fa-credit-card me-2"></i>Recent Payments</h6>
+                <a href="{% url 'payments:payment_list' %}" class="text-white-50 small">View all →</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th class="ps-3">Room</th><th>Amount</th><th>Type</th><th>Date</th></tr></thead>
+                    <tbody>
+                        {% for p in recent_payments %}
+                        <tr>
+                            <td class="ps-3">{{ p.room.room_number|default:"—" }}</td>
+                            <td>UGX {{ p.amount|floatformat:0 }}</td>
+                            <td>{{ p.get_payment_type_display }}</td>
+                            <td>{{ p.payment_date }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center py-3 text-muted">No payments yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Guests -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h6 class="mb-0"><i class="fas fa-users me-2"></i>Recent Guests</h6>
+                <a href="{% url 'guests:guest_list' %}" class="text-white-50 small">View all →</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th class="ps-3">Name</th><th>Room</th><th>Check-In</th><th>Check-Out</th></tr></thead>
+                    <tbody>
+                        {% for g in recent_guests %}
+                        <tr>
+                            <td class="ps-3 fw-semibold">{{ g.full_name }}</td>
+                            <td>{{ g.room.room_number|default:"—" }}</td>
+                            <td>{{ g.check_in_date }}</td>
+                            <td>{{ g.check_out_date }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center py-3 text-muted">No guests yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

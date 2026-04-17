@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ guest.full_name }} - Hotel Management{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>{{ guest.full_name }}</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr><th width="40%">First Name</th><td>{{ guest.first_name }}</td></tr>
+                    <tr><th>Last Name</th><td>{{ guest.last_name }}</td></tr>
+                    <tr><th>Email</th><td>{{ guest.email }}</td></tr>
+                    <tr><th>Phone</th><td>{{ guest.phone }}</td></tr>
+                    <tr><th>National ID</th><td>{{ guest.national_id }}</td></tr>
+                    <tr><th>Room</th><td>{{ guest.room.room_number|default:"Not assigned" }}</td></tr>
+                    <tr><th>Check-In</th><td>{{ guest.check_in_date }}</td></tr>
+                    <tr><th>Check-Out</th><td>{{ guest.check_out_date }}</td></tr>
+                </table>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a href="{% url 'guests:edit_guest' guest.pk %}" class="btn btn-warning"><i class="fas fa-edit me-1"></i>Edit</a>
+                <a href="{% url 'guests:guest_list' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

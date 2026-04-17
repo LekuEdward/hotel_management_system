@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Room Categories - Hotel Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="fas fa-tags me-2 text-primary"></i>Room Categories</h2>
+    <a href="{% url 'rooms:create_category' %}" class="btn btn-primary">
+        <i class="fas fa-plus me-1"></i>Add Category
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-3">Name</th>
+                    <th>Description</th>
+                    <th>Price/Night</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td class="ps-3 fw-semibold">{{ cat.name }}</td>
+                    <td>{{ cat.description|default:"—" }}</td>
+                    <td>UGX {{ cat.price_per_night|floatformat:0 }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center py-4 text-muted">No categories yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="mt-3">
+    <a href="{% url 'rooms:room_list' %}" class="text-muted"><i class="fas fa-arrow-left me-1"></i>Back to Rooms</a>
+</div>
+{% endblock %}

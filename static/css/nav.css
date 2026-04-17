@@ -1,0 +1,81 @@
+/* My Hotel Management System - Custom Styles */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #1a56db;
+    border-color: #1a56db;
+}
+
+.btn-primary:hover {
+    background-color: #1648c0;
+    border-color: #1648c0;
+}
+
+.table th {
+    background-color: #f1f5f9;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+    color: #64748b;
+}
+
+.badge-available {
+    background-color: #10b981;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.badge-occupied {
+    background-color: #ef4444;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.stat-card {
+    border-left: 4px solid;
+    padding: 1rem;
+}
+
+.stat-card.blue { border-color: #1a56db; }
+.stat-card.green { border-color: #10b981; }
+.stat-card.red { border-color: #ef4444; }
+.stat-card.yellow { border-color: #f59e0b; }
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+footer {
+    margin-top: 4rem;
+}
